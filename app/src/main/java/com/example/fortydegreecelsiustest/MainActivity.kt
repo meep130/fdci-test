@@ -152,7 +152,7 @@ fun Screen1(
                         viewModel.getCountries()
                         DropdownMenuItem(
                             text = { Text(text = "Loading...") },
-                            onClick = {  }
+                            onClick = { }
                         )
                     } else {
                         state.regions.forEach { region ->
@@ -190,9 +190,8 @@ fun Screen1(
                 placeholder = { Text("Search") }
             )
 
-            // Show filtered countries as dropdown
             if (countryQuery.isNotEmpty()) {
-                if (state.filteredCountries.isNotEmpty()){
+                if (state.filteredCountries.isNotEmpty()) {
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()

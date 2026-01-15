@@ -11,8 +11,6 @@ class CountryViewModel : ViewModel() {
     private val repository = CountryRepository()
     private val compositeDisposable = CompositeDisposable()
 
-
-    // State variables
     private val _state = MutableStateFlow(CountryState())
     val state: StateFlow<CountryState> = _state
 
@@ -23,15 +21,14 @@ class CountryViewModel : ViewModel() {
                     val regionsList = response.map { it.region }
                         .distinct()
                         .sortedBy { it }
-//                    val countriesList = response.map { it.name.common }
-//                        .distinct()
-//                        .sortedBy { it }
-                    _state.value = _state.value.copy(countryReponse = response,
-                        regions = regionsList)
+                    _state.value = _state.value.copy(
+                        countryReponse = response,
+                        regions = regionsList
+                    )
 
                 },
                 { _ ->
-//                    _state.value = _state.value.copy(isSubmitting = false)
+
                 }
             )
         compositeDisposable.add(disposable)
@@ -50,7 +47,7 @@ class CountryViewModel : ViewModel() {
         if (name.isBlank()) {
             isValid = false
             _state.value = _state.value.copy(nameError = "You must enter a name")
-        } else if (name.any { !it.isLetter()}){
+        } else if (name.any { !it.isLetter() }) {
             isValid = false
             _state.value = _state.value.copy(nameError = "Cannot contain alphanumeric characters")
         } else {
@@ -64,7 +61,7 @@ class CountryViewModel : ViewModel() {
             _state.value = _state.value.copy(regionError = null)
         }
 
-        if (isValid){
+        if (isValid) {
             filterForSelectedCountryResponse(country, region)
 
         }
@@ -82,7 +79,7 @@ class CountryViewModel : ViewModel() {
     }
 
     fun filterCountries(query: String, region: String) {
-        if (region == ""){
+        if (region == "") {
             _state.value = _state.value.copy(countryError = "You must select a region first")
         } else {
             val filtered = if (query.isBlank()) {
@@ -110,7 +107,7 @@ class CountryViewModel : ViewModel() {
         val countryReponse: List<CountryResponse> = emptyList(),
         val filteredCountries: List<String> = emptyList(),
         val regions: List<String> = emptyList(),
-        val selectedCountry : CountryResponse?= null,
+        val selectedCountry: CountryResponse? = null,
         val selectName: String? = null,
         val isLoading: Boolean = false,
         val nameError: String? = null,
