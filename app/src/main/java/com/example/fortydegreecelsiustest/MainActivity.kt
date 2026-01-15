@@ -258,15 +258,16 @@ fun Screen1(
 }
 
 @Composable
-fun Screen2( state: CountryViewModel.CountryState, onBack: () -> Unit) {
-    if (state.selectedCountry != null && state.selectName != null) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+fun Screen2(state: CountryViewModel.CountryState, onBack: () -> Unit) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        if (state.selectedCountry != null && state.selectName != null) {
             Text(
                 text = "Screen 2",
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -294,10 +295,9 @@ fun Screen2( state: CountryViewModel.CountryState, onBack: () -> Unit) {
 
             Spacer(modifier = Modifier.height(32.dp))
 
-
-        }
-        Button(onClick = onBack) {
-            Text("BACK TO FORM")
+            Button(onClick = onBack) {
+                Text("BACK TO FORM")
+            }
         }
     }
 
